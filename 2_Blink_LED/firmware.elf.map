@@ -1,0 +1,78 @@
+
+Discarded input sections
+
+ .group         0x00000000        0xc /tmp/cc7lx0G2.o
+ .group         0x00000000        0xc /tmp/cc7lx0G2.o
+ .group         0x00000000        0xc /tmp/cc7lx0G2.o
+ .text          0x00000000        0x0 /tmp/cc7lx0G2.o
+ .data          0x00000000        0x0 /tmp/cc7lx0G2.o
+ .bss           0x00000000        0x0 /tmp/cc7lx0G2.o
+ .text.main     0x00000000       0x58 /tmp/cc7lx0G2.o
+ .text.gpio_set_mode
+                0x00000000       0x5c /tmp/cc7lx0G2.o
+ .text.gpio_write
+                0x00000000       0x46 /tmp/cc7lx0G2.o
+ .text.delay    0x00000000       0x24 /tmp/cc7lx0G2.o
+ .debug_info    0x00000000      0x21e /tmp/cc7lx0G2.o
+ .debug_abbrev  0x00000000      0x11c /tmp/cc7lx0G2.o
+ .debug_aranges
+                0x00000000       0x38 /tmp/cc7lx0G2.o
+ .debug_rnglists
+                0x00000000       0x25 /tmp/cc7lx0G2.o
+ .debug_macro   0x00000000       0x47 /tmp/cc7lx0G2.o
+ .debug_macro   0x00000000      0xac6 /tmp/cc7lx0G2.o
+ .debug_macro   0x00000000      0x34e /tmp/cc7lx0G2.o
+ .debug_macro   0x00000000       0x22 /tmp/cc7lx0G2.o
+ .debug_line    0x00000000      0x13f /tmp/cc7lx0G2.o
+ .debug_str     0x00000000     0x3a94 /tmp/cc7lx0G2.o
+ .comment       0x00000000       0x27 /tmp/cc7lx0G2.o
+ .debug_frame   0x00000000       0xa8 /tmp/cc7lx0G2.o
+ .ARM.attributes
+                0x00000000       0x34 /tmp/cc7lx0G2.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x08000000         0x00200000         xr
+RAM              0x20000000         0x00020000         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD /tmp/cc7lx0G2.o
+LOAD /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a
+LOAD /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a
+                0x20020000                        _estack = (ORIGIN (RAM) + LENGTH (RAM))
+
+.vectors
+ *(.vectors)
+
+.text
+ *(.text*)
+ *(.rodata*)
+                0x08000000                        _sidata = LOADADDR (.data)
+
+.glue_7         0x08000000        0x0
+ .glue_7        0x08000000        0x0 linker stubs
+
+.glue_7t        0x08000000        0x0
+ .glue_7t       0x08000000        0x0 linker stubs
+
+.vfp11_veneer   0x08000000        0x0
+ .vfp11_veneer  0x08000000        0x0 linker stubs
+
+.v4_bx          0x08000000        0x0
+ .v4_bx         0x08000000        0x0 linker stubs
+
+.data           0x20000000        0x0 load address 0x08000000
+                0x20000000                        _sdata = .
+ *(.data*)
+                0x20000000                        _edata = .
+
+.bss            0x20000000        0x0 load address 0x08000000
+                0x20000000                        _sbss = .
+ *(.bss*)
+ *(COMMON)
+                0x20000000                        _ebss = .
+OUTPUT(firmware.elf elf32-littlearm)
+LOAD linker stubs
